@@ -16,7 +16,8 @@
     "features",
     "scripts",
     "testing",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
