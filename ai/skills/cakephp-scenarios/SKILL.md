@@ -160,8 +160,14 @@ and never redefined for this platform.
 - **Development or production.** An app built without `--production` runs with debug on: the debug
   toolbar is on every page and an error shows the debug page. In production `/` of a new app is a
   404 (the welcome page shows only with debug on). Tag a scenario of the debug page, the toolbar or
-  the welcome page `@development`, and switch the app with
-  `bash cmd-tools-cakephp-cli.sh <app> --environment development`.
+  the welcome page `@development`. `cucumber.js` leaves that tag out of every run, and the `--tags` of
+  `cmd-tools-testing.sh` is added to that filter, so it cannot bring it back: switch the app, run the
+  lane with `CUCUMBER_TAGS` in the app's container, and switch it back:
+   ```bash
+   bash cmd-tools-cakephp-cli.sh <app> --environment development
+   cd <app> && ddev exec CUCUMBER_TAGS=@development PLAYWRIGHT_BROWSERS_PATH=/mnt/ddev-global-cache/ms-playwright npx cucumber-js tests/features/<name>.feature
+   cd .. && bash cmd-tools-cakephp-cli.sh <app> --environment production
+   ```
 - **An error page makes the browser log "Failed to load resource".** Tag a scenario that opens one
   `@js-off`.
 

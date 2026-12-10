@@ -68,6 +68,15 @@ bash cmd-tools-testing.sh <app> --run --path tests/features/<name>.feature      
 bash cmd-tools-testing.sh <app> --run --tags "@critical"                         # one tag
 ```
 
+A scenario tagged `@development` never runs here: `cucumber.js` leaves the tag out, and `--tags`
+is added to that filter. When it was asked for, switch the app and run the lane in its container:
+
+```bash
+bash cmd-tools-cakephp-cli.sh <app> --environment development
+cd <app> && ddev exec CUCUMBER_TAGS=@development PLAYWRIGHT_BROWSERS_PATH=/mnt/ddev-global-cache/ms-playwright npx cucumber-js
+cd .. && bash cmd-tools-cakephp-cli.sh <app> --environment production
+```
+
 Run it once. Do not add `--retry`, do not tag a scenario `@wip` and do not change a feature to
 make the run pass.
 

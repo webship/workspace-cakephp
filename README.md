@@ -162,6 +162,16 @@ default accounts are on the app. The skeleton keeps its own PHPUnit tests in `te
 webship-js folders live beside them. Run it again and it adds what is missing and keeps what you
 changed.
 
+The scenarios tagged `@development` (the debug page, the debug toolbar, the welcome page) are out of
+every run: `cucumber.js` leaves the tag out, and the `--tags` of `cmd-tools-testing.sh` is added to
+that filter. Switch the app and run them in its container:
+
+```bash
+bash cmd-tools-cakephp-cli.sh myapp --environment development
+cd myapp && ddev exec CUCUMBER_TAGS=@development PLAYWRIGHT_BROWSERS_PATH=/mnt/ddev-global-cache/ms-playwright npx cucumber-js
+cd .. && bash cmd-tools-cakephp-cli.sh myapp --environment production
+```
+
 `tests/features/site.feature` passes on an app built with `--install --cms --add-users`, in
 development and in production. The features of the step pack run as they are on an app built with
 `--install --cms --add-users --sample-data --test-pages --production`.

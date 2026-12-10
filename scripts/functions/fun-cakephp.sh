@@ -372,6 +372,7 @@ if not re.search(r"^[ \t]*loginPath:", src, re.M):
         pad + "loginPath: process.env.LOGIN_PATH || '/users/login',",
         pad + "logoutPath: process.env.LOGOUT_PATH || '/users/logout',",
     ]
+    print('  cucumber.js: the login and logout addresses (/users/login, /users/logout)')
 if not re.search(r"^[ \t]*users:[ \t]*\{", src, re.M):
     rows = [r.split('|') for r in registry.splitlines() if r.strip()]
     additions += [
