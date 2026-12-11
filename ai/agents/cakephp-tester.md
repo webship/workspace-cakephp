@@ -105,13 +105,13 @@ app has no roles. Override one for another environment with `CAKEPHP_<HANDLE>_EM
 - **What a scenario adds, it deletes** in the same scenario, through the app: an article added is
   deleted at its end, its confirm dialog accepted.
 - **Development or production.** The debug page, the debug toolbar and the welcome page show only
-  with debug on: tag those scenarios `@development`. `cucumber.js` leaves that tag out of every run
-  (the `--tags` of `cmd-tools-testing.sh` is added to that filter and cannot bring it back), so run
-  the lane in the app's container with `CUCUMBER_TAGS`, the app switched, then switch it back:
+  with debug on: tag those scenarios `@development`. `cucumber.js` leaves that tag out of a normal
+  run; a `--tags` given to `cmd-tools-testing.sh` takes the place of that filter (Workspace 1.0.69 or
+  newer), so run the lane with the app switched, then switch it back:
    ```bash
    bash cmd-tools-cakephp-cli.sh myapp --environment development
-   cd myapp && ddev exec CUCUMBER_TAGS=@development PLAYWRIGHT_BROWSERS_PATH=/mnt/ddev-global-cache/ms-playwright npx cucumber-js tests/features/<name>.feature
-   cd .. && bash cmd-tools-cakephp-cli.sh myapp --environment production
+   bash cmd-tools-testing.sh myapp --run --tags @development --path tests/features/<name>.feature
+   bash cmd-tools-cakephp-cli.sh myapp --environment production
    ```
 - **Everything runs in the container.** Never `npx cucumber-js` or `npx playwright` on the host for
   a project.
