@@ -1,0 +1,11 @@
+{
+  "--install --cms --add-users --sample-data` from a sites folder (dev, test, sandboxes, demos),": "--install --cms --add-users --sample-data` من مجلد مواقع (dev وtest وsandboxes وdemos)،",
+  "\"` runs bin/cake in it,": "\"` يشغّل bin/cake فيه،",
+  "` says what the app is; `--run \"": "` يبيّن ماهية التطبيق؛ و`--run \"",
+  "` sets up webship-js with the CakePHP step pack; `--run` runs the suite.": "` يُعدّ webship-js مع حزمة خطوات CakePHP؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "`bash cmd-cakephp-project.sh": "`bash cmd-cakephp-project.sh",
+  "`bash cmd-tools-cakephp-cli.sh": "`bash cmd-tools-cakephp-cli.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "in a container like every other project (DDEV project type cakephp, docroot webroot), at https://": "في حاوية مثل أي مشروع آخر (نوع مشروع DDEV هو cakephp، وdocroot هو webroot)، على https://",
+  "CakePHP": "CakePHP"
+}

@@ -1,0 +1,10 @@
+[
+  "--install --cms --add-users --sample-data` from a sites folder (dev, test, sandboxes, demos),",
+  "\"` runs bin/cake in it,",
+  "` says what the app is; `--run \"",
+  "` sets up webship-js with the CakePHP step pack; `--run` runs the suite.",
+  "`bash cmd-cakephp-project.sh",
+  "`bash cmd-tools-cakephp-cli.sh",
+  "`bash cmd-tools-testing.sh",
+  "in a container like every other project (DDEV project type cakephp, docroot webroot), at https://"
+]
