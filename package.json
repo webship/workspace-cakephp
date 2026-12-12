@@ -5,6 +5,10 @@
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
   "license": "ISC",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/webship/workspace-cakephp.git"
