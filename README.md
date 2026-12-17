@@ -1,5 +1,9 @@
 # @webship.co/workspace-cakephp
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-cakephp) · [GitHub](https://github.com/webship/workspace-cakephp) · [Issues](https://github.com/webship/workspace-cakephp/issues) · [Changelog](https://github.com/webship/workspace-cakephp/blob/1.0.x/CHANGELOG.md) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/cakephp) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 CakePHP for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder
 that makes a real CakePHP app in a container from the official app skeleton, with the CMS tutorial
 of the framework's book on request (its tables, the screens bake makes from them and the
@@ -14,7 +18,7 @@ unchanged.
 
 It is made from the reference platform plugin, `@webship.co/workspace-wordpress`.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -23,6 +27,8 @@ bash core/scripts/plugins.sh --activate cakephp --with-needs                    
 bash core/scripts/plugins.sh --install cakephp                                       # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure cakephp                                     # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require cakephp --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays.
@@ -89,6 +95,17 @@ only this:
 | Getting the code | `wp core download` | `composer create-project cakephp/app`, in the web container |
 | Install | `wp core install` | `bin/cake migrations migrate`; with `--cms`, the tutorial's tables, `bake all` for users, tags and articles, the Authentication plugin, and the workspace account as the first account |
 | Accounts | WP-CLI | A command of the app, run by `bin/cake` for the time of the call |
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of CakePHP (the build makes them with its own tools).
+
+| User | Role in CakePHP | What they can do |
+| --- | --- | --- |
+| `administrator` | (no roles) | Owns sample articles |
+| `user` | (no roles) | Owns nothing |
+
+Roles as CakePHP documents them: https://book.cakephp.org/5/en/tutorials-and-examples/cms/authentication.html
 
 ## The commands
 
